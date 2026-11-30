@@ -47,15 +47,18 @@ parser.add_argument(
 
 args = parser.parse_args()
 
+try:
+    hash_value = generate_hash(args.file, args.algorithm)
 
-hash_value = generate_hash(args.file, args.algorithm)
+    if args.save:
+        save_hash(hash_value, args.save)
+        print(f"Hash saved to {args.save}")
 
-if args.save:
-    save_hash(hash_value, args.save)
-    print(f"Hash saved to {args.save}")
+    if args.compare:
+        compare_hash(hash_value, args.compare)
 
-if args.compare:
-    compare_hash(hash_value, args.compare)
+    if args.print or (not args.save and not args.compare):
+        print(hash_value)
 
-if args.print or (not args.save and not args.compare):
-    print(hash_value)
+except FileNotFoundError as e:
+    print(f"Error: File not found - {e.filename}")
