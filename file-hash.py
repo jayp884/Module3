@@ -3,9 +3,13 @@ import argparse
 from pathlib import Path
 
 def generate_hash(file_path,algorithm):
+    hash_object = hashlib.new(algorithm)
+
     with open(file_path, "rb") as file:
-        data = file.read()
-        return hashlib.new(algorithm, data).hexdigest()
+        while chunk := file.read(4096):
+            hash_object.update(chunk)
+
+    return hash_object.hexdigest()
 
 def save_hash(hash_value, output_file):
     with open(output_file, "w") as file:
