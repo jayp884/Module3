@@ -71,7 +71,9 @@ try:
         compare_hash(hash_value, args.compare)
 
     if args.print or (not args.save and not args.compare):
-        print(hash_value)
+        print("Algorithm:", args.algorithm)
+        print("File:", args.file)
+        print("Hash:", hash_value)
 
 except FileNotFoundError as e:
     print(f"Error: File not found - {e.filename}")
