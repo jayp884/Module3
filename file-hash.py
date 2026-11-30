@@ -1,5 +1,6 @@
 import hashlib
 import argparse
+from pathlib import Path
 
 def generate_hash(file_path,algorithm):
     with open(file_path, "rb") as file:
@@ -48,6 +49,14 @@ parser.add_argument(
 args = parser.parse_args()
 
 try:
+    if args.save:
+        if Path(args.file).resolve() == Path(args.save).resolve():
+            raise ValueError("Cannot overwrite the original file.")
+
+        if args.compare:
+            if Path(args.compare).resolve() == Path(args.save).resolve():
+                raise ValueError("Cannot overwrite the comparison file.")
+
     hash_value = generate_hash(args.file, args.algorithm)
 
     if args.save:
@@ -62,3 +71,12 @@ try:
 
 except FileNotFoundError as e:
     print(f"Error: File not found - {e.filename}")
+
+except PermissionError:
+    print("Error: Permission denied.")
+
+except ValueError as error:
+    print("Error:", error)
+
+except OSError as error:
+    print("Error:", error)
