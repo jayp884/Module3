@@ -39,6 +39,11 @@ parser.add_argument(
     "-c", "--compare",
     help="Compare the generated hash with a saved hash"
 )
+parser.add_argument(
+    "-p", "--print",
+    action="store_true",
+    help="Print the generated hash to the terminal"
+)
 
 args = parser.parse_args()
 
@@ -52,5 +57,5 @@ if args.save:
 if args.compare:
     compare_hash(hash_value, args.compare)
 
-if not args.save and not args.compare:
+if args.print or (not args.save and not args.compare):
     print(hash_value)
